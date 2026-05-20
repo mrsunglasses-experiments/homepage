@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://experiments.kanishkk.xyz/sitemap-index.xml

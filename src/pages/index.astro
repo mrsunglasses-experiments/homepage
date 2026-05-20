@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+
+const title = "Mr-Sunglasses Experiments";
+const githubOrg = "https://github.com/mrsunglasses-experiments/";
+const githubPersonal = "https://github.com/Mr-Sunglasses";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content="Solving real-world problems with GenAI and LLMs. Practical experiments and community projects by Mr-Sunglasses." />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content="Solving real-world problems with GenAI and LLMs. Practical experiments and community projects by Mr-Sunglasses." />
+		<meta property="og:image" content={new URL('/sgr-a.png', Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content="Solving real-world problems with GenAI and LLMs. Practical experiments and community projects by Mr-Sunglasses." />
+		<meta property="twitter:image" content={new URL('/sgr-a.png', Astro.url)} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="bg-[#F8F9FA] text-[#1C1E21] font-['Inter',sans-serif] antialiased">
+		<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+			<div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+				<a href="#" class="font-bold text-lg tracking-tight hover:opacity-70 transition-opacity">🕶️ Mr-Sunglasses Experiments</a>
+				<div class="flex gap-6">
+					<a href={githubOrg} target="_blank" class="text-gray-600 hover:text-black transition-colors text-sm font-medium">Github Organization</a>
+				</div>
+			</div>
+		</nav>
+
+		<main class="max-w-4xl mx-auto px-6 py-20">
+			
+			<!-- Hero & Mission -->
+			<section class="mb-24">
+				<h1 class="text-4xl md:text-5xl font-extrabold text-[#050505] mb-8 tracking-tight max-w-2xl">
+					Solving problems around me with GenAI and LLMs.
+				</h1>
+				<div class="space-y-6 text-lg text-[#4B4B4B] leading-relaxed max-w-3xl">
+					<p>
+						<span class="font-bold text-[#050505]">Mr-Sunglasses Experiments</span> is where I build practical solutions for the world immediately around me.
+					</p>
+					<p>
+						I believe GenAI and LLMs aren’t just tools for generating "slop" : they can be <span class="font-bold text-[#050505] underline decoration-blue-500/30 underline-offset-4">incredibly powerful for solving real problems</span>, especially the ones in my own <span class="font-semibold text-[#050505]">city and community</span>.
+					</p>
+					<p>
+						Many everyday challenges around us are often ignored because they feel too small, too overwhelming, or require more resources than we think we have. I want to use AI to make <span class="font-bold text-[#050505]">solving those problems more accessible and achievable</span>.
+					</p>
+					<p>
+						This project is a commitment to <span class="italic underline decoration-gray-300 underline-offset-4">learning through action</span>: identifying a local need, iterating on a solution using AI, and documenting the process. Whether it's for my own productivity or for my community, the goal is always the same: <span class="font-bold text-[#050505]">solve real problems.</span>
+					</p>
+				</div>
+			</section>
+
+			<!-- Visionary Perspectives & Cosmic Curiosity -->
+			<section class="mb-24 grid md:grid-cols-5 gap-12 items-center">
+				<div class="md:col-span-3 italic border-l-2 border-gray-200 pl-8 py-2">
+					<p class="text-[#4B4B4B] text-xl leading-relaxed mb-4">
+						"The biological evolution of the human race has been slow, but the evolution of our culture and 
+						technology has been incredibly fast. We are now at a point where we can begin to shape our 
+						own evolution."
+					</p>
+					<cite class="text-sm font-semibold text-gray-500 not-italic uppercase tracking-wider">— Carl Sagan</cite>
+				</div>
+				<div class="md:col-span-2">
+					<div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+						<img 
+							src="/sgr-a.png" 
+							alt="Sagittarius A*" 
+							class="w-full aspect-square object-cover"
+						/>
+						<div class="p-4 border-t border-gray-100">
+							<p class="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-bold mb-0.5">The Horizon of Curiosity</p>
+							<p class="text-xs text-gray-600 font-medium italic">Sagittarius A*</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Action for Change -->
+			<section class="mb-24">
+				<div class="flex items-center gap-4 mb-8">
+					<h2 class="text-2xl font-bold text-[#050505]">Action for Change</h2>
+					<div class="h-[1px] flex-grow bg-gray-200"></div>
+				</div>
+				<div class="bg-white border border-gray-200 rounded-3xl p-8 md:p-10 shadow-sm relative overflow-hidden">
+					<div class="relative z-10 max-w-2xl">
+						<h3 class="text-xl font-bold text-[#050505] mb-4">Turning local students into problem solvers.</h3>
+						<p class="text-[#4B4B4B] text-lg leading-relaxed mb-6">
+							I believe that the best way to scale impact is through education. From the <span class="font-semibold text-[#050505]">last week of May 2026 to the last week of June 2026</span>, I'm running a 
+							<span class="font-semibold text-[#050505]">free summer bootcamp</span> for students in my hometown, 
+							teaching them how to use GenAI and LLMs not just as toys, but as tools to tackle the challenges 
+							they see around them every day.
+						</p>
+					</div>
+					<div class="absolute top-[-20%] right-[-5%] opacity-[0.03] pointer-events-none">
+						<svg width="400" height="400" viewBox="0 0 24 24" fill="currentColor">
+							<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"/>
+						</svg>
+					</div>
+				</div>
+			</section>
+
+			<!-- Projects Section -->
+			<section id="experiments">
+				<div class="flex items-center gap-4 mb-10">
+					<h2 class="text-2xl font-bold text-[#050505]">Active Experiments</h2>
+					<div class="h-[1px] flex-grow bg-gray-200"></div>
+				</div>
+
+				{projects.length === 0 ? (
+					<div class="py-16 text-center bg-white rounded-2xl border border-gray-200 shadow-sm">
+						<p class="text-gray-400">No projects documented yet.</p>
+					</div>
+				) : (
+					<div class="grid md:grid-cols-2 gap-6">
+						{projects.map((project) => (
+							<ProjectCard {...project} />
+						))}
+					</div>
+				)}
+			</section>
+
+		</main>
+
+		<footer class="border-t border-gray-200 py-12 bg-white">
+			<div class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+				<p class="text-sm text-gray-500">
+					Released under the <a href="http://www.wtfpl.net/" target="_blank" class="underline hover:text-black">WTFPL</a>. Do what the fuck you want to.
+				</p>
+				<div class="flex gap-8">
+					<a href={githubOrg} target="_blank" class="text-gray-400 hover:text-black transition-colors">
+						GitHub Org
+					</a>
+				</div>
+			</div>
+		</footer>
+
+	</body>
+</html>

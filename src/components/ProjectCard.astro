@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  link: string;
+  tags: string[];
+  date: string;
+}
+
+const { title, description, link, tags, date } = Astro.props;
+---
+
+<a 
+  href={link} 
+  target="_blank" 
+  rel="noopener noreferrer"
+  class="block bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-blue-500 transition-all duration-200 group"
+>
+  <div class="flex justify-between items-start mb-3">
+    <h3 class="text-lg font-bold text-[#1C1E21] group-hover:text-blue-600 transition-colors">
+      {title}
+    </h3>
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">{date}</span>
+  </div>
+  
+  <p class="text-[15px] text-[#4B4B4B] mb-5 leading-normal line-clamp-2">
+    {description}
+  </p>
+  
+  <div class="flex flex-wrap gap-2">
+    {tags.map(tag => (
+      <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-[11px] font-medium rounded-md border border-gray-200">
+        {tag}
+      </span>
+    ))}
+  </div>
+</a>
+
